@@ -1,6 +1,30 @@
 package main
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
+
+func TestComposeGreetingNames(t *testing.T) {
+	longName := strings.Repeat("Bartholomew", 100)
+	tests := []struct {
+		description string
+		name        string
+		want        string
+	}{
+		{description: "surrounding spaces kept", name: "  Ada  ", want: "Hello,   Ada  !"},
+		{description: "non-ASCII letter", name: "Zoë", want: "Hello, Zoë!"},
+		{description: "very long name", name: longName, want: "Hello, " + longName + "!"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.description, func(t *testing.T) {
+			if got := ComposeGreeting(test.name); got != test.want {
+				t.Errorf("ComposeGreeting(%q) = %q, want %q", test.name, got, test.want)
+			}
+		})
+	}
+}
 
 func TestComposeGreeting(t *testing.T) {
 	tests := []struct {
