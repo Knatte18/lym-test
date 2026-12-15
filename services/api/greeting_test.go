@@ -22,6 +22,26 @@ func TestComposeGreeting(t *testing.T) {
 	}
 }
 
+func TestComposeFarewell(t *testing.T) {
+	tests := []struct {
+		description string
+		name        string
+		want        string
+	}{
+		{description: "named", name: "Ada", want: "Goodbye, Ada!"},
+		{description: "empty", name: "", want: "Goodbye, world!"},
+		{description: "whitespace-only", name: " \t\n", want: "Goodbye, world!"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.description, func(t *testing.T) {
+			if got := ComposeFarewell(test.name); got != test.want {
+				t.Errorf("ComposeFarewell(%q) = %q, want %q", test.name, got, test.want)
+			}
+		})
+	}
+}
+
 func TestShoutGreeting(t *testing.T) {
 	tests := []struct {
 		description string
