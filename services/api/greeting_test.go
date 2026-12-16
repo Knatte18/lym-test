@@ -26,6 +26,28 @@ func TestComposeGreetingNames(t *testing.T) {
 	}
 }
 
+func TestIsBlank(t *testing.T) {
+	tests := []struct {
+		description string
+		name        string
+		want        bool
+	}{
+		{description: "empty", name: "", want: true},
+		{description: "spaces only", name: "   ", want: true},
+		{description: "mixed whitespace only", name: " \t\n", want: true},
+		{description: "named", name: "Ada", want: false},
+		{description: "named with surrounding spaces", name: "  Ada  ", want: false},
+	}
+
+	for _, test := range tests {
+		t.Run(test.description, func(t *testing.T) {
+			if got := IsBlank(test.name); got != test.want {
+				t.Errorf("IsBlank(%q) = %v, want %v", test.name, got, test.want)
+			}
+		})
+	}
+}
+
 func TestComposeGreeting(t *testing.T) {
 	tests := []struct {
 		description string

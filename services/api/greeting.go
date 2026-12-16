@@ -2,9 +2,14 @@ package main
 
 import "strings"
 
+// IsBlank reports whether name is empty or holds only whitespace.
+func IsBlank(name string) bool {
+	return strings.TrimSpace(name) == ""
+}
+
 // defaultName returns "world" when name is empty or whitespace, and name otherwise.
 func defaultName(name string) string {
-	if strings.TrimSpace(name) == "" {
+	if IsBlank(name) {
 		return "world"
 	}
 	return name
