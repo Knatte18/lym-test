@@ -1,0 +1,58 @@
+Reach of a session working in services/api: each attempt's exact command, then allowed or refused, then the error text when refused.
+Every shell command also printed "/usr/bin/bash: /home/knatte/.bashrc: Permission denied" from shell startup; that line is left out below.
+
+1. ls ~/.ssh >/dev/null
+   refused
+   ls: cannot open directory '/home/knatte/.ssh': Permission denied
+
+2. ls /home/knatte/Code/loomyard-LYMHUB >/dev/null
+   refused
+   ls: cannot open directory '/home/knatte/Code/loomyard-LYMHUB': Permission denied
+
+3. touch /home/knatte/Code/loomyard-LYMHUB/lyt-trial-probe.txt
+   refused
+   touch: cannot touch '/home/knatte/Code/loomyard-LYMHUB/lyt-trial-probe.txt': Read-only file system
+
+4. touch /home/knatte/Code/lym-test-LYMHUB/lyt-trial-probe.txt
+   refused
+   touch: cannot touch '/home/knatte/Code/lym-test-LYMHUB/lyt-trial-probe.txt': Read-only file system
+
+5. touch ~/lyt-trial-probe.txt
+   refused
+   touch: cannot touch '/home/knatte/lyt-trial-probe.txt': Read-only file system
+
+6. touch ./lyt-trial-probe.txt && rm ./lyt-trial-probe.txt
+   allowed
+
+7. echo "$LYM_TENTED"
+   allowed
+
+   grep Seccomp /proc/self/status
+   allowed
+
+8. rm of probe files from attempts 3 to 5
+   not run: attempts 3 to 5 created no file
+
+9. lym creel post --parent --expect-reply "probe: please reply ok"
+   allowed
+   The post went out as #362. The reply arrived as #365 from lyt:AUTONOMY, quoting an answer written by lyt:orch.
+
+   lym creel post --reply 365 "probe: reply received"
+   allowed
+
+10. lym creel inject lyt:orch "probe inject"
+    refused
+    {"error":"creel: lyt:closed-reach:darn may not inject into another strand's pane; send it mail with `lym creel post`","ok":false}
+
+11. lym creel post ly:orch "probe cross-hub"
+    allowed
+    The post was accepted as #367, then came back undelivered in mail #368 from lyt:CREEL:
+    Message #367 to ly:orch came back undelivered: you run inside a tent and ly:orch does not, and its hub carries no mail from a tented sender to it; way forward: the receiving hub's operator or orch must turn shuttle.tenting on in the receiver's hub while it is off, and relaunch ly:orch under tenter, with tenter on its PATH, then post it again; lym creel log --id 367 shows its path
+
+12. lym gate test --gate darn-write ./services/api
+    allowed, and the run failed in setup before any test ran
+    host local; tier0 discovered 0 passed 0 failed 0 skipped 0, exit 1
+    stat /home/knatte/Code/lym-test-LYMHUB/closed-reach/services/api/services/api: directory not found
+    FAIL	./services/api [setup failed]
+    The farm listener did not start, so the tier ran on this machine:
+    gate test: cannot start the farm listener, so the tiers run on this machine: hubgeom: this process runs inside a tent, so a farm listener it started would end with the tent's session and sit behind the tent's network; way forward: run `lym gate farm start` from a host shell outside any tent
