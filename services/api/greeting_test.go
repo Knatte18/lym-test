@@ -48,6 +48,27 @@ func TestIsBlank(t *testing.T) {
 	}
 }
 
+func TestIsEmptyName(t *testing.T) {
+	tests := []struct {
+		description string
+		name        string
+		want        bool
+	}{
+		{description: "empty", name: "", want: true},
+		{description: "spaces only", name: "   ", want: true},
+		{description: "tab and newline among spaces", name: " \t\n", want: false},
+		{description: "named with surrounding spaces", name: "  Ada  ", want: false},
+	}
+
+	for _, test := range tests {
+		t.Run(test.description, func(t *testing.T) {
+			if got := IsEmptyName(test.name); got != test.want {
+				t.Errorf("IsEmptyName(%q) = %v, want %v", test.name, got, test.want)
+			}
+		})
+	}
+}
+
 func TestComposeGreeting(t *testing.T) {
 	tests := []struct {
 		description string

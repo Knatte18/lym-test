@@ -7,6 +7,11 @@ func IsBlank(name string) bool {
 	return strings.TrimSpace(name) == ""
 }
 
+// IsEmptyName reports whether name is empty or holds only spaces; a tab or newline makes it non-empty.
+func IsEmptyName(name string) bool {
+	return strings.Trim(name, " ") == ""
+}
+
 // defaultName returns "world" when name is empty or whitespace, and name otherwise.
 func defaultName(name string) string {
 	if IsBlank(name) {
