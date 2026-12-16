@@ -66,6 +66,12 @@ func TestComposeFarewell(t *testing.T) {
 	}
 }
 
+func TestFarewellAddressesName(t *testing.T) {
+	if got := Farewell("Ada"); got != "Goodbye, Ada!" {
+		t.Errorf("Farewell(%q) = %q, want %q", "Ada", got, "Goodbye, Ada!")
+	}
+}
+
 func TestComposeWelcome(t *testing.T) {
 	tests := []struct {
 		description string

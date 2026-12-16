@@ -20,6 +20,11 @@ func ComposeFarewell(name string) string {
 	return "Goodbye, " + defaultName(name) + "!"
 }
 
+// Farewell returns a farewell for name, using "world" when name is empty or whitespace.
+func Farewell(name string) string {
+	return ComposeFarewell(name)
+}
+
 // ComposeWelcome returns a welcome for name, using "world" when name is empty or whitespace.
 func ComposeWelcome(name string) string {
 	return "Welcome, " + defaultName(name) + "!"
