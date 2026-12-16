@@ -20,6 +20,11 @@ func ComposeFarewell(name string) string {
 	return "Goodbye, " + defaultName(name) + "!"
 }
 
+// ComposeWelcome returns a welcome for name, using "world" when name is empty or whitespace.
+func ComposeWelcome(name string) string {
+	return "Welcome, " + defaultName(name) + "!"
+}
+
 // ShoutGreeting returns the greeting for name upper-cased, using "world" when name is empty or whitespace.
 func ShoutGreeting(name string) string {
 	return strings.ToUpper(ComposeGreeting(name))
