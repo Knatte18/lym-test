@@ -1,0 +1,2 @@
+Input file for the brokered-commit timing study; each timing commit changes this line.
+commit: repeat 10
