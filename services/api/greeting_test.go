@@ -135,6 +135,12 @@ func TestComposeWelcome(t *testing.T) {
 	}
 }
 
+func TestPraiseAddressesName(t *testing.T) {
+	if got := Praise("Ada"); got != "Great job, Ada!" {
+		t.Errorf("Praise(%q) = %q, want %q", "Ada", got, "Great job, Ada!")
+	}
+}
+
 func TestShoutGreeting(t *testing.T) {
 	tests := []struct {
 		description string

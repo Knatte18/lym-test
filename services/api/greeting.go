@@ -40,6 +40,11 @@ func ComposeWelcome(name string) string {
 	return "Welcome, " + defaultName(name) + "!"
 }
 
+// Praise returns praise addressed to name, used as given.
+func Praise(name string) string {
+	return "Great job, " + name + "!"
+}
+
 // ShoutGreeting returns the greeting for name upper-cased, using "world" when name is empty or whitespace.
 func ShoutGreeting(name string) string {
 	return strings.ToUpper(ComposeGreeting(name))
